@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import joblib
 from sklearn.model_selection import train_test_split,GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder,StandardScaler
@@ -10,7 +11,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error,root_mean_squared_error,r2_score
 
-data = pd.read_csv(r"project/used_cars_ml_project.csv")
+data = pd.read_csv(r"used_cars_ml_project.csv")
 data = data[data['price']>=0]
 data = data[data['mileage_km']>=0]
 print(data.isna().sum())
@@ -111,6 +112,8 @@ plt.ylabel('Residuals')
 plt.title('Residual Plot')
 plt.grid()
 # plt.show()
+
+joblib.dump(best_model_forest,'models/random_forest.pkl')
 
 
 
